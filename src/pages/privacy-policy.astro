@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import { business } from '../data/business';
+const description = 'How the Ghosh Exim website handles contact information and transfers enquiry drafts to WhatsApp.';
+---
+<Site title="Privacy Policy" description={description} trail={[{ label: 'Privacy Policy', href: '/privacy-policy' }]}>
+  <PageHero title="Privacy Policy" description={description} />
+  <section class="section">
+    <div class="wrap--narrow prose-width prose">
+      <h2>Information in your enquiry</h2>
+      <p>The enquiry form lets you prepare a message with your name, phone number, optional email address, product requirements and any additional details you provide. The website prepares the draft in your browser. It does not store form entries in a website database.</p>
+      <h2>WhatsApp, phone and email</h2>
+      <p>When you continue to WhatsApp, the enquiry details are passed to WhatsApp to open the draft. You can review the message in WhatsApp before sending it. When you contact Ghosh Exim by WhatsApp, phone or email, we use the details you share to respond to your enquiry and follow up on the products you requested.</p>
+      <h2>Website usage</h2>
+      <p>This website uses locally hosted product media and fonts and does not include advertising or analytics scripts. Hosting infrastructure may maintain standard request logs for operating and securing the site.</p>
+      <h2>Contact</h2>
+      <p>For questions about your information or to request a correction, contact <a href={`mailto:${business.email}`}>{business.email}</a>.</p>
+    </div>
+  </section>
+</Site>

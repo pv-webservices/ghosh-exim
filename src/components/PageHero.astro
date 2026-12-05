@@ -1,0 +1,18 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import { imagePath } from '../data/products';
+interface Props { title: string; description: string; label?: string; trail?: string; image?: number | string; position?: string }
+const { title, description, label, trail = title, image = 'ai/copper-texture', position = 'center' } = Astro.props;
+---
+<section class="page-hero">
+  <picture>
+    <source media="(max-width: 760px)" srcset={imagePath(image, true)} />
+    <img class="page-hero__photo" src={imagePath(image)} alt="" fetchpriority="high" style={`object-position:${position}`} />
+  </picture>
+  <div class="wrap page-hero__content">
+    <Breadcrumbs items={[{ label: trail }]} />
+    {label && <p class="eyebrow">{label}</p>}
+    <h1>{title}</h1>
+    <p class="page-hero__description">{description}</p>
+  </div>
+</section>

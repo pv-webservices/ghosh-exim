@@ -1,0 +1,81 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { business, sizes } from '../data/business';
+import { products } from '../data/products';
+import { whatsappLink } from '../lib/whatsapp';
+const description = 'Contact Ghosh Exim in Kolkata for product prices, available sizes, finishes and quantity requirements.';
+---
+<Site title="Contact & Enquiry" description={description} trail={[{ label: 'Contact & Enquiry', href: '/contact' }]}>
+  <PageHero label="Speak with Ghosh Exim" title="Contact & Enquiry" trail="Enquiry" description={description} image="ai/himalaya-stupa" position="70% center" />
+  <section class="section section--paper">
+    <div class="wrap contact-layout">
+      <div class="contact-details">
+        <p class="eyebrow">Get in touch</p>
+        <h2>We’re here to help</h2>
+        <p class="lead">For prices, sizes, finishes or bulk quantities, reach us directly — WhatsApp is the fastest way.</p>
+        <address class="contact-cards">
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"><span class="ci ci--wa"><Icon name="whatsapp" size={26} /></span><div><small>WhatsApp</small><strong>{business.displayPhone}</strong></div></a>
+          <a href={`tel:${business.telephone}`}><span class="ci"><Icon name="phone" size={22} /></span><div><small>Phone</small><strong>{business.displayPhone}</strong></div></a>
+          <a href={`mailto:${business.email}`}><span class="ci"><Icon name="mail" size={22} /></span><div><small>Email</small><strong>{business.email}</strong></div></a>
+          <div><span class="ci"><Icon name="pin" size={22} /></span><div><small>Location</small><strong>{business.location}</strong></div></div>
+        </address>
+      </div>
+      <div class="enquiry-panel">
+        <h2>Product Enquiry</h2>
+        <p>Tell us what you’re looking for. You can review and send your message in WhatsApp.</p>
+        <noscript><p>Please use the WhatsApp link on this page to write your enquiry directly.</p></noscript>
+        <form data-contact-form hidden>
+          <div class="field-row">
+            <label>Full Name <input name="name" autocomplete="name" required maxlength="120" /></label>
+            <label>Phone Number <input type="tel" name="phone" autocomplete="tel" required maxlength="30" aria-describedby="phone-help" /><span class="field-help" id="phone-help">Include your country code if outside India.</span></label>
+          </div>
+          <div class="field-row">
+            <label>Email Address <span>(optional)</span><input type="email" name="email" autocomplete="email" maxlength="200" /></label>
+            <label>Product Interested In
+              <select name="product" required>
+                <option value="">Choose a product</option>
+                {products.map(product => <option value={product.name}>{product.name}</option>)}
+                <option>Multiple products or general enquiry</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-row">
+            <label>Required Size <span>(optional)</span><select name="size"><option value="">Choose a size</option>{sizes.map(size => <option value={`${size} inches`}>{size} inches</option>)}</select></label>
+            <label>Required Quantity <span>(optional)</span><input type="number" name="quantity" min="1" step="1" inputmode="numeric" /></label>
+          </div>
+          <label>Message <textarea name="message" rows="4" maxlength="750" required></textarea></label>
+          <button class="button button--wa" type="submit"><Icon name="whatsapp" size={22} /> Send Enquiry on WhatsApp</button>
+          <p class="form-note">Your details will be included in the WhatsApp draft. <a href="/privacy-policy">Privacy Policy</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script>
+    import { whatsappLink } from '../lib/whatsapp';
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]')!;
+    form.hidden = false;
+    const phone = form.elements.namedItem('phone') as HTMLInputElement;
+    const message = form.elements.namedItem('message') as HTMLTextAreaElement;
+    const name = form.elements.namedItem('name') as HTMLInputElement;
+    [phone, message, name].forEach(field => field.addEventListener('input', () => field.setCustomValidity('')));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const get = (field: string) => String(fields.get(field) ?? '').trim();
+      const number = get('phone');
+      const digits = number.replace(/\D/g, '');
+      phone.setCustomValidity(/^\+?[\d() .-]+$/.test(number) && digits.length >= 7 && digits.length <= 15 ? '' : 'Enter a valid phone number.');
+      name.setCustomValidity(get('name') ? '' : 'Enter your name.');
+      message.setCustomValidity(get('message') ? '' : 'Enter a message.');
+      if (!form.reportValidity()) return;
+      const product = get('product');
+      window.location.assign(whatsappLink({
+        product: product === 'Multiple products or general enquiry' ? undefined : product,
+        name: get('name'), phone: number, email: get('email'), message: get('message'),
+        size: get('size'), quantity: get('quantity'),
+      }));
+    });
+  </script>
+</Site>

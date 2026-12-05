@@ -1,0 +1,93 @@
+---
+import Site from '../../layouts/Site.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import WhatsApp from '../../components/WhatsApp.astro';
+import VideoLink from '../../components/VideoLink.astro';
+import { business, sizes } from '../../data/business';
+import { products, productImages, type Product } from '../../data/products';
+import { whatsappLink } from '../../lib/whatsapp';
+
+export function getStaticPaths() {
+  return products.map(product => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props as { product: Product };
+const images = productImages(product);
+const main = images[0];
+const href = `/products/${product.slug}`;
+const pageUrl = Astro.site && new URL(href, Astro.site).href;
+const related = products.filter(item => item.slug !== product.slug)
+  .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category)).slice(0, 3);
+const demo = ({ 'bell-darjee': 2, 'copper-water-bowl': 3, 'copper-embossed-fruit-bowl': 6, 'copper-butter-lamp': 9 } as Record<string, number>)[product.slug];
+const trail = [{ label: 'Products', href: '/products' }, { label: product.name, href }];
+const schema = {
+  '@type': 'Product', name: product.name, description: product.summary, category: product.category,
+  brand: { '@type': 'Brand', name: business.name },
+  image: images.map(image => Astro.site ? new URL(image.src, Astro.site).href : image.src),
+};
+---
+<Site title={product.name} description={product.summary} image={main.src} trail={trail} schema={schema} media>
+  <section class="section product-detail">
+    <div class="wrap">
+      <Breadcrumbs items={[trail[0], { label: product.name }]} />
+      <div class="product-detail__layout">
+        <div class="detail-images" data-photo-group>
+          <a class="detail-image" href={main.src} data-photo-alt={main.alt} data-detail-image aria-label={`Enlarge photo: ${main.alt}`}>
+            <img src={main.src} alt={main.alt} fetchpriority="high" decoding="async" />
+            <span class="detail-image__zoom"><Icon name="zoom" size={22} /></span>
+          </a>
+          {images.length > 1 && <ul class="thumbnails" aria-label="Product photos">
+            {images.map(image => <li><a href={image.src} data-photo-alt={image.alt} data-duplicate-photo={image === main ? '' : undefined}
+              aria-label={`Enlarge photo: ${image.alt}`}><img src={image.small} alt="" loading="lazy" decoding="async" /></a></li>)}
+          </ul>}
+          {demo && <VideoLink id={demo} label="Watch the product video" />}
+        </div>
+        <div class="product-detail__copy">
+          <p class="eyebrow">{product.category}</p>
+          <h1>{product.name}</h1>
+          <p class="product-detail__intro">{product.summary}</p>
+          <p>{product.detail}</p>
+          <dl class="product-facts">
+            <div><dt>Material</dt><dd>{product.material}</dd></div>
+            <div><dt>Finish</dt><dd>{product.finish}</dd></div>
+            <div><dt>Traditional use</dt><dd>{product.use}</dd></div>
+            {product.sizeEnquiry && <div><dt>Sizes</dt><dd>Confirm the dimensions and availability of your preferred size.</dd></div>}
+          </dl>
+          <div data-product-enquiry data-product={product.name} data-page-url={pageUrl} class="product-enquiry">
+            <p class="product-enquiry__title">Request price &amp; availability</p>
+            <div class="field-row">
+              {product.sizeEnquiry && <label>Preferred size <span>(optional)</span>
+                <select name="size"><option value="">Ask about sizes</option>{sizes.map(size => <option value={`${size} inches`}>{size} inches</option>)}</select>
+              </label>}
+              <label>Quantity <span>(optional)</span><input type="number" name="quantity" min="1" step="1" inputmode="numeric" placeholder="e.g. 20" /></label>
+            </div>
+            <WhatsApp product={product.name} href={whatsappLink({ product: product.name, pageUrl })} variant="wa" />
+          </div>
+          <p class="detail-contact">Prefer to call? <a href={`tel:${business.telephone}`}>{business.displayPhone}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="wrap">
+      <SectionTitle label="You may also like" title="Related products" />
+      <ProductGrid items={related} columns={3} />
+    </div>
+  </section>
+  <script>
+    import { whatsappLink } from '../../lib/whatsapp';
+    const enquiry = document.querySelector<HTMLElement>('[data-product-enquiry]')!;
+    const size = enquiry.querySelector<HTMLSelectElement>('[name=size]');
+    const quantity = enquiry.querySelector<HTMLInputElement>('[name=quantity]')!;
+    const link = enquiry.querySelector<HTMLAnchorElement>('a')!;
+    enquiry.addEventListener('input', () => {
+      link.href = whatsappLink({ product: enquiry.dataset.product, pageUrl: enquiry.dataset.pageUrl,
+        size: size?.value, quantity: quantity.validity.valid ? quantity.value : undefined });
+    });
+    link.addEventListener('click', event => {
+      if (!quantity.reportValidity()) event.preventDefault();
+    });
+  </script>
+</Site>

@@ -1,0 +1,61 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Filters from '../components/Filters.astro';
+import VideoLink from '../components/VideoLink.astro';
+import BulkEnquiry from '../components/BulkEnquiry.astro';
+import { imagePath, photos } from '../data/products';
+import { videos } from '../data/media';
+
+const description = 'Explore photographs and videos of the original copper bowls, lamps, ritual instruments and vessels supplied by Ghosh Exim.';
+const categories = ['Copper Offering Bowls', 'Bell & Darjee', 'Butter Lamps', 'Bumpa & Ritual Vessels', 'Product Finishes', 'Workshop & Craftsmanship', 'Product Collections'];
+const entries = [
+  { image: 4, categories: [0, 6], wide: true },
+  { image: 3, categories: [1, 6] },
+  { image: 10, categories: [2, 4] },
+  { image: 7, categories: [3, 4] },
+  { image: 17, categories: [0, 5], wide: true },
+  { image: 2, categories: [3, 6] },
+  { image: 1, categories: [2, 4] },
+  { image: 14, categories: [0, 5] },
+  { image: 5, categories: [3, 6], wide: true },
+  { image: 8, categories: [3, 4] },
+  { image: 9, categories: [3, 4] },
+  { image: 11, categories: [5, 6] },
+  { image: 12, categories: [2, 4] },
+  { image: 16, categories: [3, 4] },
+  { image: 6, categories: [3, 4] },
+  { image: 13, categories: [2, 4] },
+  { image: 15, categories: [3, 4] },
+];
+---
+<Site title="Photos & Videos" description={description} trail={[{ label: 'Gallery', href: '/gallery' }]} media>
+  <PageHero label="The collection in detail" title="Photos & Videos" trail="Gallery" description={description} image="ai/offering-ceremony" />
+  <section class="section">
+    <div class="wrap" data-filter-root>
+      <SectionTitle label="Photographs" title="Photo gallery" />
+      <Filters categories={categories} label="Filter gallery photos" />
+      <div class="gallery-grid" data-photo-group>
+        {entries.map(entry => <figure data-category={entry.categories.map(i => categories[i]).join('|')} class:list={[entry.wide && 'gallery-wide']} data-reveal>
+          <a class="gallery-photo" href={imagePath(entry.image)} data-photo-alt={photos[entry.image]} aria-label={`Enlarge photo: ${photos[entry.image]}`}>
+            <Photo image={entry.image} sizes="(max-width: 760px) 46vw, 25vw" />
+            <span><Icon name="zoom" size={20} /></span>
+          </a>
+          <figcaption>{photos[entry.image]}</figcaption>
+        </figure>)}
+      </div>
+    </div>
+  </section>
+  <section class="section section--sand">
+    <div class="wrap">
+      <SectionTitle label="Videos" title="Product videos" description="See the shapes and finishes from different angles, and hear the ritual bell." />
+      <div class="video-grid">
+        {videos.map(item => <VideoLink id={item.id} preview />)}
+      </div>
+    </div>
+  </section>
+  <BulkEnquiry />
+</Site>

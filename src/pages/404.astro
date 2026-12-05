@@ -1,0 +1,13 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+const description = 'This page could not be found. Browse the Ghosh Exim collection or return to the homepage.';
+---
+<Site title="Page Not Found" description={description} noindex>
+  <PageHero title="Page Not Found" description={description} />
+  <div class="section wrap button-row">
+    <a class="button button--wine" href="/products">Explore Our Products <Icon name="arrow" size={18}/></a>
+    <a class="button button--outline" href="/">Back to Home</a>
+  </div>
+</Site>

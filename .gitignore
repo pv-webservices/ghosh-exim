@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+
+# Generated image sources (WebP editions are in public/site/media/ai)
+image-gen/raw/

@@ -1,0 +1,38 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import BulkEnquiry from '../components/BulkEnquiry.astro';
+import VideoLink from '../components/VideoLink.astro';
+import { craftStages } from '../data/media';
+import { imagePath } from '../data/products';
+
+const description = 'See the shaped profiles, hammered textures, decorative details and polished finishes of Ghosh Exim ritualware.';
+---
+<Site title="Our Craft" description={description} trail={[{ label: 'Our Craft', href: '/our-craft' }]} media>
+  <PageHero label="Material, form & finish" title="Our Craft" description={description} image="ai/craft-hands" />
+  <section class="section">
+    <div class="wrap craft-steps">
+      {craftStages.map((stage, index) => <div class:list={['split', index % 2 === 1 && 'split--reverse']}>
+        <figure class="frame" data-reveal>
+          <img src={imagePath(stage.image)} srcset={`${imagePath(stage.image, true)} 600w, ${imagePath(stage.image)} 1200w`} sizes="(max-width:860px) 92vw, 46vw" alt={stage.alt} loading={index ? 'lazy' : 'eager'} decoding="async" />
+        </figure>
+        <div class="split__copy" data-reveal style="--d:120ms">
+          <span class="craft-step__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <h2>{stage.title}</h2>
+          <p class="lead">{stage.description}</p>
+          {index === 2 && <VideoLink id={6} label="Watch the finishing detail" />}
+        </div>
+      </div>)}
+    </div>
+  </section>
+  <section class="section section--sand">
+    <div class="wrap">
+      <SectionTitle label="Footage" title="From the workspace" description="Supplied footage of copper bowls and ritualware pieces, with a closer view of the forms and surfaces." />
+      <div class="video-grid">
+        {[5, 8, 10, 15].map(id => <VideoLink id={id} preview />)}
+      </div>
+    </div>
+  </section>
+  <BulkEnquiry />
+</Site>

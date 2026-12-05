@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { videos } from '../data/media';
+interface Props { id: number; label?: string; preview?: boolean }
+const { id, label, preview } = Astro.props;
+const item = videos.find(video => video.id === id)!;
+---
+<a href={`/media/video-${item.id}.mp4`} class:list={['video-link', preview && 'video-link--preview']}
+  data-video-title={item.title} data-video-description={item.description} data-video-wide={item.wide ? '' : undefined}
+  data-video-poster={`/media/video-${item.id}.webp`}>
+  {preview && <img src={`/media/video-${item.id}.webp`} alt="" loading="lazy" decoding="async" />}
+  <span class="video-link__play"><Icon name="play" size={18}/></span>
+  <span class="video-link__title">{label ?? item.title}</span>
+</a>

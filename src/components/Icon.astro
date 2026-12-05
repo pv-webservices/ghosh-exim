@@ -1,0 +1,33 @@
+---
+interface Props { name: string; size?: number; class?: string }
+const { name, size = 24, class: className } = Astro.props;
+
+const paths: Record<string, string> = {
+  arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  back: '<path d="M20 12H5m6 6-6-6 6-6"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  menu: '<path d="M4 7h16M8 12h12M4 17h16"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2A18 18 0 0 1 4.2 12.7 18 18 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3a2 2 0 0 1-.4 2.1L8.1 10a14 14 0 0 0 5.9 5.9l1.2-1.3a2 2 0 0 1 2.1-.4l3 .7a2 2 0 0 1 1.7 2z"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/>',
+  pin: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  copper: '<path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm-9 5 9 5 9-5m-9 5v10"/>',
+  layers: '<path d="m12 3 10 5-10 5-10-5 10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',
+  ruler: '<path d="m3 16 13-13 5 5L8 21l-5-5Zm5-5 3 3m0-6 2 2m1-5 3 3"/>',
+  lotus: '<path d="M12 20C9 17 8 13 12 5c4 8 3 12 0 15Zm0 0C6 20 3 17 2 12c4 0 7 2 10 8Zm0 0c6 0 9-3 10-8-4 0-7 2-10 8Z"/>',
+  hammer: '<path d="m14 12-9 9-2-2 9-9m-1-5 3-3 7 7-3 3-2-2-2 2-4-4 2-2-1-1Z"/>',
+  play: '<path d="m9 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/>',
+  zoom: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  temple: '<path d="M12 2v3m-6 5h12M5 10l7-5 7 5M6 10v9m4-9v9m4-9v9m4-9v9M3 21h18"/>',
+  flame: '<path d="M12 22c4 0 7-2.7 7-6.6 0-3.7-2.6-6-4.4-8.4-.7 2-1.9 3-3 3.3C11.900 7.700 11.500 4.700 9.500 2c-.4 3.600-4.500 6.900-4.500 12.400C5 18.900 8 22 12 22Z"/>',
+  bowl: '<path d="M3 10h18a9 9 0 0 1-18 0Zm6 9-1 2h8l-1-2"/>',
+  gift: '<path d="M4 11h16v10H4zM3 7h18v4H3zm9 0v14M12 7c-2-4-6-3-5 0m5 0c2-4 6-3 5 0"/>',
+  people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6m1-9a3 3 0 1 0 0-6m2 15c0-2.700-1.200-4.600-3-5.400"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.400 8.300 8 9 4.600-.7 8-4 8-9V6l-8-3Z"/><path d="m8.500 12 2.500 2.500 4.500-5"/>',
+  sparkle: '<path d="M12 3v4m0 10v4M3 12h4m10 0h4M6.300 6.300l2.200 2.200m7 7 2.200 2.200m0-11.400-2.200 2.200m-7 7-2.200 2.200"/>',
+  whatsapp: '<path fill="currentColor" stroke="none" d="M12 2a9.8 9.8 0 0 0-8.45 14.77L2 22l5.4-1.43A9.8 9.8 0 1 0 12 2zm0 1.66a8.13 8.130 0 1 1-4.16 15.11l-.3-.18-3.2.85.85-3.12-.2-.32A8.13 8.13 0 0 1 12 3.66zm-3.43 4c-.18 0-.45.05-.69.3-.24.25-.9.89-.9 2.14 0 1.27.92 2.49 1.05 2.66.13.17 1.79 2.74 4.34 3.84 2.12.91 2.55.73 3.01.69.46-.04 1.5-.61 1.71-1.21.22-.6.22-1.11.15-1.22-.06-.11-.24-.17-.49-.3-.26-.13-1.5-.74-1.73-.83-.24-.08-.41-.13-.58.13-.17.25-.66.83-.81 1-.15.17-.3.19-.56.06-.25-.13-1.07-.39-2.05-1.260-.75-.67-1.26-1.5-1.4-1.76-.15-.25-.01-.39.11-.52l.38-.44c.13-.15.17-.26.26-.43.08-.17.04-.32-.02-.45l-.79-1.97c-.19-.5-.42-.43-.58-.43z"/>',
+};
+const classes = [name === 'arrow' && 'icon-arrow', name === 'whatsapp' && 'wa-icon', className].filter(Boolean).join(' ') || undefined;
+---
+<svg class={classes} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={paths[name]}></svg>

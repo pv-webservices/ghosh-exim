@@ -1,0 +1,8 @@
+---
+import { imagePath, photos } from '../data/products';
+interface Props { image: number | string; alt?: string; sizes?: string; eager?: boolean; class?: string }
+const { image, alt = typeof image === 'number' ? photos[image] : '', sizes = '(max-width: 740px) 92vw, 560px', eager, class: className } = Astro.props;
+const base = imagePath(image);
+const [width, height, smallWidth] = typeof image === 'number' ? [1200, 960, 560] : [960, 1280, 420];
+---
+<img class={className} src={base} srcset={`${imagePath(image, true)} ${smallWidth}w, ${base} ${width}w`} width={width} height={height} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />

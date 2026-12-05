@@ -1,0 +1,241 @@
+---
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import VideoLink from '../components/VideoLink.astro';
+import BulkEnquiry from '../components/BulkEnquiry.astro';
+import { business, sizes } from '../data/business';
+import { imagePath, products } from '../data/products';
+import { craftStages, videos } from '../data/media';
+import { whatsappLink } from '../lib/whatsapp';
+import '../styles/home.css';
+
+const heroStats = [
+  { icon: 'copper', title: '99.9%', detail: 'Pure copper range' },
+  { icon: 'layers', title: '18 Gauge', detail: 'Heavy & durable' },
+  { icon: 'ruler', title: '3″ · 4″ · 5″ · 6″', detail: 'Multiple sizes' },
+  { icon: 'lotus', title: 'Trusted Supplier', detail: 'For the Buddhist community' },
+];
+const featured = [products[1], products[0], products[2], products[3], products[4], products[5], products[6]];
+const benefits = [
+  { icon: 'shield', title: 'Pure & Authentic Material', text: 'A 99.9% pure, 18-gauge copper range for ritualware that lasts.' },
+  { icon: 'hammer', title: 'Traditional Craftsmanship', text: 'Hammered textures, shaped feet and polished rims in recognisable ritual forms.' },
+  { icon: 'ruler', title: 'Multiple Size Options', text: 'Ask about 3, 4, 5 and 6 inch options for your chosen piece.' },
+  { icon: 'people', title: 'Made for Monasteries & Practitioners', text: 'Pieces for shrines, temples, gompas and home altars.' },
+  { icon: 'whatsapp', title: 'Reliable Supply & Support', text: 'Speak directly with Ghosh Exim on WhatsApp or phone.' },
+];
+const applications = [
+  { title: 'Monasteries & Temples', image: 'ai/monastery-lamps', icon: 'temple', text: 'Ritualware for gompas, monasteries and shared places of worship.' },
+  { title: 'Prayer & Ritual Use', image: 'ai/prayer-lamp', icon: 'flame', text: 'Lamps and bowls for daily prayer, meditation and traditional ritual.' },
+  { title: 'Offerings & Ceremonies', image: 'ai/offering-ceremony', icon: 'bowl', text: 'Bowls and vessels for sacred offerings and special observances.' },
+  { title: 'Gifts & Cultural Occasions', image: 'ai/gift-khata', icon: 'gift', text: 'A meaningful, traditional gift for spiritual and cultural occasions.' },
+];
+const reels = [5, 2, 6, 4, 7, 8, 10, 15].map(id => videos.find(video => video.id === id)!);
+const marquee = products.map(product => product.name);
+---
+<Site title="Ghosh Exim | Pure Copper Buddhist Ritualware, Kolkata" description={business.description} image={imagePath('ai/hero-altar')} home media>
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={imagePath('ai/hero-altar-mobile')} media="(max-width: 760px)" fetchpriority="high" />
+    <link rel="preload" as="image" href={imagePath('ai/hero-altar')} media="(min-width: 761px)" fetchpriority="high" />
+  </Fragment>
+
+  <!-- Hero -------------------------------------------------------------- -->
+  <section class="hero" aria-labelledby="hero-title">
+    <picture class="hero__media">
+      <source media="(max-width: 760px)" srcset={imagePath('ai/hero-altar-mobile')} width="1024" height="1536" />
+      <img src={imagePath('ai/hero-altar')} width="1536" height="1024" alt="Hammered copper offering bowls and a lit copper butter lamp on a Buddhist shrine altar" fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Traditional Copperware for the Buddhist Community</p>
+        <h1 id="hero-title">Pure Copper <span>Ritualware</span></h1>
+        <p class="hero__tagline">For sacred offerings &amp; everyday practice</p>
+        <p class="hero__text">Manufacturer &amp; supplier of premium copper ritualware from Kolkata — Bell &amp; Darjee, water bowls, Serkim, butter lamps, Bumpa and more.</p>
+        <div class="button-row hero__actions">
+          <WhatsApp />
+          <a class="button button--ghost" href="#collection">Explore the Collection <Icon name="arrow" size={18} /></a>
+        </div>
+        <VideoLink id={3} label="Watch the copperware film" />
+      </div>
+    </div>
+    <ul class="hero__stats wrap" aria-label="Copperware highlights">
+      {heroStats.map((stat, index) => <li style={`--d:${600 + index * 90}ms`}>
+        <Icon name={stat.icon} size={28} />
+        <div><strong>{stat.title}</strong><span>{stat.detail}</span></div>
+      </li>)}
+    </ul>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {[0, 1].map(() => <span class="marquee__group">{marquee.map(name => <span>{name}<Icon name="lotus" size={18} /></span>)}</span>)}
+    </div>
+  </div>
+
+  <!-- Collection ---------------------------------------------------------- -->
+  <section class="section" id="collection" aria-labelledby="collection-title">
+    <div class="wrap">
+      <div class="section-head section-head--split" data-reveal>
+        <div class="section-head__title"><p class="eyebrow">Our Products</p><h2 id="collection-title">Our Copper Ritualware Collection</h2></div>
+        <p class="lead">Traditional ceremonial pieces for sacred offerings, prayer and religious ritual — each shown in original product photography.</p>
+      </div>
+      <ProductGrid items={featured} class="product-grid--bento">
+        <a class="collection-cta" href="/products" data-reveal>
+          <img src={imagePath('ai/copper-texture', true)} alt="" loading="lazy" decoding="async" />
+          <span class="eyebrow">Full catalogue</span>
+          <strong>Browse all products, finishes &amp; sizes</strong>
+          <span class="collection-cta__go">View collection <Icon name="arrow" size={20} /></span>
+        </a>
+      </ProductGrid>
+    </div>
+  </section>
+
+  <!-- Material & sizes ----------------------------------------------------- -->
+  <section class="material on-dark" aria-labelledby="material-title">
+    <img class="material__bg" src={imagePath('ai/copper-texture')} alt="" loading="lazy" decoding="async" />
+    <div class="wrap material__inner">
+      <div class="material__copy" data-reveal>
+        <p class="eyebrow">Quality &amp; Material</p>
+        <h2 id="material-title">Copper at the heart of every piece</h2>
+        <p class="lead">High-purity copper for authenticity, longevity and spiritual value — heavy, strong and made for long-term, everyday use.</p>
+        <a class="text-link text-link--gold" href="/quality">Our quality standards <Icon name="arrow" size={18} /></a>
+      </div>
+      <dl class="material__stats">
+        <div data-reveal><dt>Pure copper range</dt><dd>99.9<small>%</small></dd></div>
+        <div data-reveal style="--d:100ms"><dt>Gauge copper</dt><dd>18</dd></div>
+        <div data-reveal style="--d:200ms"><dt>Sizes, 3″ to 6″</dt><dd>4</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--paper sizes" aria-labelledby="sizes-title">
+    <div class="wrap sizes__inner">
+      <figure class="sizes__photo" data-reveal>
+        <img src={imagePath(4)} srcset={`${imagePath(4, true)} 560w, ${imagePath(4)} 1200w`} sizes="(max-width:900px) 92vw, 50vw" width="1200" height="960" alt="Four hammered copper bowls arranged from largest to smallest" loading="lazy" decoding="async" />
+      </figure>
+      <div class="sizes__copy" data-reveal style="--d:120ms">
+        <p class="eyebrow">Size Guide</p>
+        <h2 id="sizes-title">Available in multiple sizes</h2>
+        <ul class="size-scale" aria-label="Size options">
+          {sizes.map((size, index) => <li>
+            <img src={imagePath(`size-${size}`)} width={[85, 102, 118, 138][index]} height="65" style={`--w:${[58, 70, 84, 100][index]}%`} alt="" loading="lazy" decoding="async" />
+            <strong>{size} inch</strong>
+          </li>)}
+        </ul>
+        <p>Size availability may vary by product. Contact us to confirm dimensions and availability for the piece you need.</p>
+        <WhatsApp label="Ask About Sizes" variant="wine" href={whatsappLink({ message: 'I would like to confirm dimensions and available sizes.' })} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Story ------------------------------------------------------------------ -->
+  <section class="section story" aria-labelledby="story-title">
+    <div class="wrap story__inner">
+      <div class="story__visual" data-reveal>
+        <img class="story__main" src={imagePath('ai/craft-hands')} srcset={`${imagePath('ai/craft-hands', true)} 768w, ${imagePath('ai/craft-hands')} 1536w`} sizes="(max-width:900px) 92vw, 50vw" width="1536" height="1024" alt="Hands shaping a copper bowl with a hammer on an anvil" loading="lazy" decoding="async" />
+        <a class="story__reel" href="/media/video-5.mp4" data-video-title={reels[0].title} data-video-description={reels[0].description} data-video-poster="/media/video-5.webp">
+          <img src="/media/video-5.webp" alt="" width="832" height="1498" loading="lazy" decoding="async" />
+          <span class="reel__play"><Icon name="play" size={18} /></span>
+          <span class="sr-only">Play video: {reels[0].title}</span>
+        </a>
+      </div>
+      <div class="story__copy" data-reveal style="--d:120ms">
+        <p class="eyebrow">About Ghosh Exim</p>
+        <h2 id="story-title">Crafting sacred copperware with purity &amp; precision</h2>
+        <p class="lead">Ghosh Exim is a Kolkata-based manufacturer and supplier of high-quality copper ritualware for the Buddhist community.</p>
+        <p>We specialise in traditionally crafted, durable and authentic copper products used in monasteries, homes and religious ceremonies — offering bowls, ceremonial instruments, butter lamps and ritual vessels. From the texture of hammered copper to the curve of a polished rim, each form has its place in prayer, offering and ceremony.</p>
+        <div class="founder-card">
+          <img src={imagePath('founder', true)} alt="Founder of Ghosh Exim" width="420" height="560" loading="lazy" decoding="async" />
+          <div><strong>Our Founder</strong><span>Serving monasteries, places of worship, retailers and individual practitioners.</span></div>
+        </div>
+        <a class="button button--wine" href="/about-us">Know More About Us <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craft process ------------------------------------------------------- -->
+  <section class="section section--sand process" aria-labelledby="process-title" data-rail>
+    <div class="wrap">
+      <div class="section-head section-head--split" data-reveal>
+        <div class="section-head__title"><p class="eyebrow">Our Craftsmanship</p><h2 id="process-title">The craftsmanship process</h2></div>
+        <p class="lead">A time-honoured process that blends traditional skill with precision, creating durable and authentic copper ritualware.</p>
+      </div>
+      <ol class="process__track" data-rail-track>
+        {craftStages.map((stage, index) => <li class="process-card" data-reveal style={`--d:${index * 90}ms`}>
+          <div class="process-card__media"><img src={imagePath(stage.image, true)} alt={stage.alt} loading="lazy" decoding="async" /></div>
+          <div class="process-card__body">
+            <span class="process-card__num">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{stage.title}</h3>
+            <p>{stage.description}</p>
+          </div>
+        </li>)}
+      </ol>
+      <div class="rail-foot">
+        <a class="button button--outline" href="/our-craft">Explore Our Craft <Icon name="arrow" size={18} /></a>
+        <div class="rail-nav"><button class="icon-button" type="button" data-rail-prev aria-label="Previous step"><Icon name="back" size={20} /></button><button class="icon-button" type="button" data-rail-next aria-label="Next step"><Icon name="arrow" size={20} /></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Applications -------------------------------------------------------- -->
+  <section class="section" aria-labelledby="uses-title">
+    <div class="wrap">
+      <SectionTitle label="Ideal For" title="Applications & traditional uses" description="Our copper ritualware is widely used in Buddhist spiritual and cultural practice, with trusted quality and traditional significance." />
+      <div class="uses">
+        {applications.map((item, index) => <article class="use-card" data-reveal style={`--d:${index * 90}ms`}>
+          <img src={imagePath(item.image, true)} srcset={`${imagePath(item.image, true)} 600w, ${imagePath(item.image)} 1024w`} sizes="(max-width:760px) 92vw, (max-width:1180px) 46vw, 24vw" alt="" loading="lazy" decoding="async" />
+          <div class="use-card__body">
+            <span class="use-card__icon"><Icon name={item.icon} size={22} /></span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        </article>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos ------------------------------------------------------------- -->
+  <section class="section on-dark reels" aria-labelledby="reels-title" data-rail>
+    <div class="wrap">
+      <div class="section-head section-head--split" data-reveal>
+        <div class="section-head__title"><p class="eyebrow">See It In Motion</p><h2 id="reels-title">The collection, up close</h2></div>
+        <p class="lead">Original footage of our bowls, lamps and ritual bell — hammered interiors, polished rims and the sound of the bell.</p>
+      </div>
+      <ul class="reels__track" data-rail-track>
+        {reels.map(video => <li>
+          <a class="reel" href={`/media/video-${video.id}.mp4`} data-video-title={video.title} data-video-description={video.description} data-video-wide={video.wide ? '' : undefined} data-video-poster={`/media/video-${video.id}.webp`}>
+            <img src={`/media/video-${video.id}.webp`} alt="" width="832" height="1498" loading="lazy" decoding="async" />
+            <span class="reel__play"><Icon name="play" size={18} /></span>
+            <span class="reel__title">{video.title}</span>
+          </a>
+        </li>)}
+      </ul>
+      <div class="rail-foot">
+        <a class="text-link text-link--gold" href="/gallery">Open the full gallery <Icon name="arrow" size={18} /></a>
+        <div class="rail-nav"><button class="icon-button" type="button" data-rail-prev aria-label="Previous videos"><Icon name="back" size={20} /></button><button class="icon-button" type="button" data-rail-next aria-label="Next videos"><Icon name="arrow" size={20} /></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose ---------------------------------------------------------- -->
+  <section class="section section--paper" aria-labelledby="why-title">
+    <div class="wrap why">
+      <div class="why__head" data-reveal>
+        <p class="eyebrow">Why Ghosh Exim</p>
+        <h2 id="why-title">Why choose Ghosh Exim?</h2>
+        <p class="lead">Authentic material, traditional forms and a direct line to the people who make and supply them.</p>
+        <WhatsApp label="Start an Enquiry" variant="wine" />
+      </div>
+      <ul class="why__list">
+        {benefits.map((item, index) => <li data-reveal style={`--d:${index * 70}ms`}>
+          <span class="why__icon"><Icon name={item.icon} size={26} /></span>
+          <div><h3>{item.title}</h3><p>{item.text}</p></div>
+        </li>)}
+      </ul>
+    </div>
+  </section>
+
+  <BulkEnquiry />
+</Site>

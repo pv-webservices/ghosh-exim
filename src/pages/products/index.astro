@@ -1,0 +1,21 @@
+---
+import Site from '../../layouts/Site.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import Filters from '../../components/Filters.astro';
+import BulkEnquiry from '../../components/BulkEnquiry.astro';
+import { categories, products } from '../../data/products';
+
+const description = 'Browse traditional Buddhist offering bowls, butter lamps, ceremonial instruments and ritual vessels from Ghosh Exim.';
+---
+<Site title="Copper Ritualware Catalogue" description={description} trail={[{ label: 'Products', href: '/products' }]}>
+  <PageHero label="The collection" title="Copper Ritualware Catalogue" trail="Products" description={description} image="ai/hero-altar" position="75% center" />
+  <section class="section section--paper" aria-labelledby="catalogue-heading">
+    <div class="wrap" data-filter-root>
+      <h2 id="catalogue-heading" class="sr-only">Browse the catalogue</h2>
+      <Filters categories={categories} label="Filter products by category" />
+      <ProductGrid items={products} />
+    </div>
+  </section>
+  <BulkEnquiry />
+</Site>

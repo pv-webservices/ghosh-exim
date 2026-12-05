@@ -1,0 +1,75 @@
+---
+import '@fontsource/marcellus/latin-400.css';
+import '@fontsource-variable/figtree/wght.css';
+import '../styles/global.css';
+import '../styles/pages.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MediaDialog from '../components/MediaDialog.astro';
+import Icon from '../components/Icon.astro';
+import { business } from '../data/business';
+import { imagePath } from '../data/products';
+import { whatsappLink } from '../lib/whatsapp';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  trail?: { label: string; href: string }[];
+  schema?: Record<string, unknown>;
+  home?: boolean;
+  noindex?: boolean;
+  media?: boolean;
+}
+const { title, description, image = imagePath('hero'), trail, schema, home, noindex, media } = Astro.props;
+const fullTitle = home ? title : `${title} | Ghosh Exim`;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const absolute = (path: string) => Astro.site ? new URL(path, Astro.site).href : path;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', name: business.name, description: business.description, url: Astro.site?.href,
+      telephone: business.telephone, email: business.email, logo: absolute(imagePath('logo')),
+      address: { '@type': 'PostalAddress', addressLocality: 'Kolkata', addressCountry: 'IN' } },
+    ...(trail && Astro.site ? [{ '@type': 'BreadcrumbList', itemListElement: [{ label: 'Home', href: '/' }, ...trail].map(({ label, href }, i) => (
+      { '@type': 'ListItem', position: i + 1, name: label, item: absolute(href) })) }] : []),
+    ...(schema ? [schema] : []),
+  ],
+};
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#28070b" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <meta name="description" content={description} />
+    {!Astro.site || noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+    <title>{fullTitle}</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={absolute(image)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}></script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <a class="floating-wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat with Ghosh Exim on WhatsApp"><Icon name="whatsapp" size={32} /></a>
+    {media && <MediaDialog />}
+    <script>
+      import '../scripts/site';
+    </script>
+    {media && <script>
+      import '../scripts/media';
+    </script>}
+  </body>
+</html>

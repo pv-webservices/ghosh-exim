@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog id="photo-dialog" class="media-dialog" aria-labelledby="photo-title">
+  <div class="media-dialog__panel">
+    <header><h2 id="photo-title">Photo gallery</h2><button type="button" class="icon-button" data-close aria-label="Close photo"><Icon name="close" /></button></header>
+    <img alt="" />
+    <div class="media-dialog__nav">
+      <button type="button" class="icon-button" data-prev aria-label="Previous photo"><Icon name="back" /></button>
+      <span data-photo-count aria-live="polite"></span>
+      <button type="button" class="icon-button" data-next aria-label="Next photo"><Icon name="arrow" /></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="video-dialog" class="media-dialog" aria-labelledby="video-title">
+  <div class="media-dialog__panel">
+    <header><h2 id="video-title">Product video</h2><button type="button" class="icon-button" data-close aria-label="Close video"><Icon name="close" /></button></header>
+    <video controls playsinline preload="none" aria-describedby="video-description"></video>
+    <p id="video-description"></p>
+  </div>
+</dialog>

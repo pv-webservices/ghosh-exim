@@ -1,0 +1,52 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import BulkEnquiry from '../components/BulkEnquiry.astro';
+import { products } from '../data/products';
+const description = 'Meet Ghosh Exim, a Kolkata manufacturer and supplier of traditional Buddhist copper ritualware, ceremonial instruments and offering vessels.';
+const collection = ['Butter lamps for light offerings', 'Bowls for water and fruit offerings', 'Bell & Darjee sets', 'Serkim and Bumpa ritual vessels'];
+---
+<Site title="About Us" description={description} trail={[{ label: 'About Us', href: '/about-us' }]}>
+  <PageHero label="Kolkata, India" title="About Ghosh Exim" trail="About Us" description={description} image="ai/monastery-lamps" />
+  <section class="section">
+    <div class="wrap split">
+      <figure class="frame" data-reveal>
+        <Photo image={17} />
+        <figcaption><Icon name="lotus" size={18} /> Copper offering bowls from the collection</figcaption>
+      </figure>
+      <div class="split__copy" data-reveal style="--d:120ms">
+        <p class="eyebrow">Our approach</p>
+        <h2>Traditional forms for sacred use</h2>
+        <p class="lead">Ghosh Exim focuses on the ceremonial pieces that make up a Buddhist shrine or offering arrangement.</p>
+        <ul class="checklist">{collection.map(item => <li><Icon name="check" size={20} />{item}</li>)}</ul>
+        <p>We value recognisable ritual forms and the material details that give each piece its character, from a hammered surface to a polished rim. Customers can speak with us directly about the size and finish they need.</p>
+        <a class="button button--wine" href="/our-craft">Explore Our Craft <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="wrap split split--reverse">
+      <figure class="frame frame--portrait" data-reveal>
+        <Photo image="founder" alt="Founder of Ghosh Exim standing beside a framed portrait" sizes="(max-width:860px) 92vw, 45vw" />
+      </figure>
+      <div class="split__copy" data-reveal style="--d:120ms">
+        <p class="eyebrow">Leadership</p>
+        <h2>Our Founder</h2>
+        <p class="lead">Ghosh Exim’s collection serves monasteries, places of worship, retailers and individuals looking for ritualware for their own practice.</p>
+        <a class="text-link" href="/contact">Speak with Ghosh Exim <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <SectionTitle label="Our Products" title="From the collection" />
+      <ProductGrid items={[products[1], products[3], products[4]]} columns={3} />
+      <div class="centered"><a class="button button--outline" href="/products">Explore All Products <Icon name="arrow" size={18} /></a></div>
+    </div>
+  </section>
+  <BulkEnquiry />
+</Site>

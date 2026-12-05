@@ -1,0 +1,73 @@
+---
+import { business, navigation } from '../data/business';
+import { products, productImages, imagePath } from '../data/products';
+import Icon from './Icon.astro';
+import { whatsappLink } from '../lib/whatsapp';
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => href === '/' ? current === '/' : current === href || current.startsWith(href + '/');
+const thumb = (product: typeof products[number]) => productImages(product)[0].small;
+const mainNav = navigation.filter(item => item.href !== '/contact');
+---
+<header class="site-header" data-header>
+  <div class="header-inner wrap">
+    <a href="/" class="brand" aria-label="Ghosh Exim home">
+      <img src={imagePath('logo-gold')} alt="Ghosh Exim" width="400" height="331" fetchpriority="high" />
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <ul>
+        {mainNav.map(({ href, label }) => href === '/products'
+          ? <li class:list={['nav-item', 'has-menu', isActive(href) && 'is-active']} data-dropdown>
+              <a class="nav-link" href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>
+              <button class="nav-caret" type="button" aria-expanded="false" aria-controls="products-menu" aria-label="Show product pages"><Icon name="chevron" size={16} /></button>
+              <div class="nav-panel" id="products-menu">
+                <ul>
+                  {products.map(product => <li><a href={`/products/${product.slug}`}>
+                    <img src={thumb(product)} alt="" width="52" height="52" loading="lazy" decoding="async" />
+                    <span><strong>{product.name}</strong><small>{product.category}</small></span>
+                  </a></li>)}
+                </ul>
+                <a class="nav-panel__all" href="/products">View the full collection <Icon name="arrow" size={18} /></a>
+              </div>
+            </li>
+          : <li class:list={['nav-item', isActive(href) && 'is-active']}>
+              <a class="nav-link" href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>
+            </li>)}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href={`tel:${business.telephone}`}><Icon name="phone" size={17} />{business.displayPhone}</a>
+      <a class="button button--gold button--sm" href="/contact">Enquire Now <Icon name="arrow" size={17} /></a>
+      <a class="header-icon header-icon--wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp"><Icon name="whatsapp" size={24} /></a>
+      <button class="menu-toggle icon-button" type="button" data-open-menu aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu"><Icon name="menu" size={22} /></button>
+    </div>
+  </div>
+</header>
+<dialog class="drawer" id="mobile-menu" aria-label="Site menu">
+  <div class="drawer__head">
+    <img src={imagePath('logo-gold')} alt="Ghosh Exim" width="400" height="331" loading="lazy" />
+    <button class="icon-button" type="button" aria-label="Close menu" data-close><Icon name="close" size={22} /></button>
+  </div>
+  <div class="drawer__body">
+    <nav aria-label="Mobile navigation">
+      <ul>
+        {navigation.map(({ href, label }) => <li>
+          {href === '/products'
+            ? <details open={isActive(href)}>
+                <summary>Products <Icon name="chevron" size={20} /></summary>
+                <ul>
+                  <li><a href="/products" aria-current={current === '/products' ? 'page' : undefined}><img src={imagePath(4, true)} alt="" width="42" height="42" loading="lazy" />View all products</a></li>
+                  {products.map(product => <li><a href={`/products/${product.slug}`} aria-current={current === `/products/${product.slug}` ? 'page' : undefined}>
+                    <img src={thumb(product)} alt="" width="42" height="42" loading="lazy" />{product.name}</a></li>)}
+                </ul>
+              </details>
+            : <a class="drawer-link" href={href} aria-current={current === href ? 'page' : undefined}>{label}<Icon name="arrow" size={18} /></a>}
+        </li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="drawer__foot">
+    <a class="button button--wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={22} /> Enquire on WhatsApp</a>
+    <a class="button button--ghost" href={`tel:${business.telephone}`}><Icon name="phone" size={18} /> Call {business.displayPhone}</a>
+    <p class="drawer__meta"><a href={`mailto:${business.email}`}>{business.email}</a><span>{business.location}</span></p>
+  </div>
+</dialog>

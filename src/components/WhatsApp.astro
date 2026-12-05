@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+import { whatsappLink } from '../lib/whatsapp';
+
+interface Props { product?: string; label?: string; variant?: string; href?: string; accessibleLabel?: string; class?: string }
+const { product, label = 'Enquire on WhatsApp', variant = 'wa', href = whatsappLink({ product }), accessibleLabel, class: className } = Astro.props;
+---
+<a class:list={['button', `button--${variant}`, className]} href={href} target="_blank" rel="noopener noreferrer" aria-label={accessibleLabel ?? (product ? `${label} about ${product}` : undefined)}>
+  <Icon name="whatsapp" size={22} /><span>{label}</span>
+</a>

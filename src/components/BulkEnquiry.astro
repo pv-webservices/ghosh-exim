@@ -1,0 +1,54 @@
+---
+import WhatsApp from './WhatsApp.astro';
+import Icon from './Icon.astro';
+import { imagePath } from '../data/products';
+import { business, sizes } from '../data/business';
+const specs = [
+  { icon: 'ruler', label: 'Sizes', value: sizes.map(size => `${size}″`).join(' · ') },
+  { icon: 'copper', label: 'Material', value: '99.9% pure copper range' },
+  { icon: 'layers', label: 'Gauge', value: '18 gauge copper range' },
+];
+---
+<section class="bulk on-dark" aria-labelledby="bulk-title">
+  <picture class="bulk__bg" aria-hidden="true">
+    <source media="(max-width: 760px)" srcset={imagePath('ai/himalaya-stupa', true)} />
+    <img src={imagePath('ai/himalaya-stupa')} alt="" loading="lazy" decoding="async" />
+  </picture>
+  <div class="wrap bulk__inner">
+    <div class="bulk__copy" data-reveal>
+      <p class="eyebrow">Monasteries · Temples · Distributors</p>
+      <h2 id="bulk-title">Bulk Orders &amp; Custom Enquiries</h2>
+      <p class="lead">We welcome bulk and custom requirements from monasteries, temples, organisations, retailers and individual buyers. Tell us the product, size and quantity — we’ll reply with pricing and availability.</p>
+      <div class="button-row">
+        <WhatsApp label="Discuss on WhatsApp" />
+        <a class="button button--ghost" href={`tel:${business.telephone}`}><Icon name="phone" size={18} /> Call Us</a>
+      </div>
+    </div>
+    <ul class="bulk__specs" data-reveal style="--d:120ms">
+      {specs.map(spec => <li><span class="bulk__icon"><Icon name={spec.icon} size={26} /></span><div><small>{spec.label}</small><strong>{spec.value}</strong></div></li>)}
+      <li class="bulk__note"><Icon name="check" size={18} /> Confirm the exact specification for your chosen piece when you enquire.</li>
+    </ul>
+  </div>
+</section>
+<style>
+  .bulk { position:relative; isolation:isolate; overflow:hidden; background:var(--maroon-900); }
+  .bulk__bg img { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:70% center; }
+  .bulk::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#1c0508f5 0%,#28070be6 50%,#28070b8c 100%); }
+  .bulk__inner { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr); align-items:center; gap:clamp(32px,6vw,96px); padding-block:clamp(72px,9vw,140px); }
+  .bulk__copy { display:grid; gap:20px; justify-items:start; }
+  .bulk__copy .button-row { margin-top:8px; }
+  .bulk__specs { display:grid; gap:12px; }
+  .bulk__specs li:not(.bulk__note) { display:flex; align-items:center; gap:16px; padding:18px 20px; border:1px solid #e8c07a33; border-radius:var(--radius); background:#1c05089e; backdrop-filter:blur(6px); }
+  .bulk__icon { display:grid; place-items:center; width:52px; height:52px; flex:none; border-radius:50%; background:#e8c07a1f; color:var(--gold); }
+  .bulk__specs small { display:block; font-size:.74rem; letter-spacing:.18em; text-transform:uppercase; color:var(--on-dark-muted); font-weight:700; }
+  .bulk__specs strong { display:block; font-weight:600; font-size:1.08rem; color:var(--ivory); line-height:1.4; }
+  .bulk__note { display:flex; gap:10px; align-items:flex-start; padding:4px 6px; font-size:.88rem; color:var(--on-dark-muted); }
+  .bulk__note svg { color:var(--gold); margin-top:3px; }
+  @media (max-width:900px) {
+    .bulk__inner { grid-template-columns:1fr; }
+    .bulk::after { background:linear-gradient(180deg,#1c0508e6,#28070bf2); }
+  }
+  @media (max-width:520px) {
+    .bulk__copy .button-row, .bulk__copy .button { width:100%; }
+  }
+</style>

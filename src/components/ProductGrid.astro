@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { productImages, type Product } from '../data/products';
+import { whatsappLink } from '../lib/whatsapp';
+interface Props { items: Product[]; columns?: 3 | 4; class?: string }
+const { items, columns = 4, class: className } = Astro.props;
+---
+<div class:list={['product-grid', columns === 3 && 'product-grid--three', className]}>
+  {items.map((product, index) => {
+    const image = productImages(product)[0];
+    const href = `/products/${product.slug}`;
+    return <article class="product-card" data-category={product.category} data-reveal style={`--d:${(index % columns) * 70}ms`}>
+      <div class="product-card__media">
+        <img src={image.small} srcset={`${image.small} 560w, ${image.src} 1200w`} sizes="(max-width:760px) 46vw, (max-width:1180px) 31vw, 25vw" alt={image.alt} width="560" height="448" loading="lazy" decoding="async" />
+        <span class="product-card__tag">{product.category}</span>
+      </div>
+      <div class="product-card__body">
+        <h3><a href={href}>{product.name}</a></h3>
+        <p class="product-card__summary">{product.summary}</p>
+        <div class="product-card__foot">
+          <span class="product-card__more"><span>View details</span> <Icon name="arrow" size={18} /></span>
+          <a class="card-wa" href={whatsappLink({ product: product.name })} target="_blank" rel="noopener noreferrer" aria-label={`Enquire on WhatsApp about ${product.name}`}><Icon name="whatsapp" size={24} /></a>
+        </div>
+      </div>
+    </article>;
+  })}
+  <slot />
+</div>

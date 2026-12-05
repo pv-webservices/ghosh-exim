@@ -1,0 +1,25 @@
+{
+  "name": "ghosh-exim",
+  "version": "1.0.0",
+  "description": "Ghosh Exim copper ritualware catalogue",
+  "scripts": {
+    "check": "astro check",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "build": "astro build",
+    "images:generate": "node scripts/generate-images.mjs",
+    "images:plan": "node scripts/generate-images.mjs --dry-run"
+  },
+  "type": "module",
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource/marcellus": "^5.3.0",
+    "astro": "^7.4.14",
+    "typescript": "^6.0.3"
+  },
+  "private": true,
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,52 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import BulkEnquiry from '../components/BulkEnquiry.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { highlights } from '../data/business';
+
+const description = 'Explore Ghosh Exim’s copper range specifications, available size options, hammered and polished finishes, and care guidance.';
+const faqs = [
+  ['Are the same specifications used across all products?', 'The 99.9% copper and 18-gauge specifications describe the stated copper range. Confirm the material and thickness of your selected item, especially the Bell & Darjee, Bumpa and products with a different finish.'],
+  ['Which sizes can I ask about?', 'The stated range includes 3, 4, 5 and 6 inches. Actual size availability and the way a piece is measured can vary by design.'],
+  ['Which products have a gold finish?', 'The catalogue includes a Copper Butter Lamp – Gold Finish. Contact us for the exact finish and base material of the piece you are considering.'],
+  ['How should I care for my ritualware?', 'Use a soft cloth and dry the piece thoroughly after use. Ask about finish-specific care before using polish, acidic cleaners or abrasives, especially on decorative or gold-finish surfaces.'],
+];
+const finishes = [
+  { image: 7, title: 'Hammered Copper', text: 'Small surface impressions give hammered ritualware its distinctive texture.' },
+  { image: 10, title: 'Polished Copper', text: 'Smooth, reflective surfaces reveal the warm colour of the copper.' },
+  { image: 1, title: 'Gold Finish', text: 'A gold-toned option available on the featured pedestal butter lamp.' },
+];
+---
+<Site title="Quality & Materials" description={description} trail={[{ label: 'Quality & Materials', href: '/quality' }]}>
+  <PageHero label="The copper range" title="Quality & Materials" trail="Quality" description={description} image="ai/copper-texture" />
+  <section class="section">
+    <div class="wrap">
+      <SectionTitle label="Specifications" title="Copper range specifications" description="Confirm which specifications apply to the product and finish you are considering." />
+      <div class="spec-cards">
+        {highlights.slice(0, 3).map((item, index) => <article data-reveal style={`--d:${index * 90}ms`}><span class="si"><Icon name={item.icon} size={28} /></span><h3>{item.title}</h3><p>{item.detail}</p></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="wrap">
+      <SectionTitle label="Finishes" title="Surface & finish" />
+      <div class="finish-grid">
+        {finishes.map((item, index) => <article data-reveal style={`--d:${index * 90}ms`}><Photo image={item.image} sizes="(max-width:860px) 92vw, 30vw" /><div><h3>{item.title}</h3><p>{item.text}</p></div></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap--narrow prose-width">
+      <SectionTitle label="Care & FAQ" title="Care & common questions" />
+      <div class="faq">
+        {faqs.map(([question, answer]) => <details>
+          <summary>{question}<Icon name="chevron" size={20} /></summary><p>{answer}</p>
+        </details>)}
+      </div>
+    </div>
+  </section>
+  <BulkEnquiry />
+</Site>
